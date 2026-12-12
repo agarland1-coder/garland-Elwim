@@ -1,17 +1,24 @@
 module Parser.Ast where
 
-import qualified Scanner
+import Scanner.Token (Operator)
+
+-- Expressions
+data Expression
+  = NumberExpr Double
+  | VariableExpr String
+  | UnaryExpr Operator Expression
+  | BinaryExpr Operator Expression Expression
+  deriving (Eq, Show)
 
 
--- Need to refine this with better constructors
-data Ast
-  = Node Scanner.Token [Ast]
-  | Leaf Scanner.Token
-  deriving (Eq)
-
-
--- You may define your own pretty-print, or just use Haskell's default implementation
-instance Show Ast where
-  show :: Ast -> String
-  show (Node token asts) = show token ++ show asts
-  show (Leaf token) = show token
+-- Statements
+data Statement
+  = AssignStmt String Expression
+  | PrintStmt Expression
+  | ScanStmt String
+  | BlockStmt [Statement]
+  | IfStmt Expression Statement
+  | IfElseStmt Expression Statement Statement
+  | WhileStmt Expression Statement
+  | DoWhileStmt Statement Expression
+  deriving (Eq, Show)
